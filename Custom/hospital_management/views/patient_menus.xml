@@ -1,0 +1,18 @@
+<odoo>
+
+    <menuitem
+        id="menu_patient_root"
+        name="Hospital Management"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_patient"
+        name="Patients"
+        parent="menu_patient_root"
+        action="action_patient"
+        sequence="1"
+    />
+</odoo>
+
+
+

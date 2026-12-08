@@ -1,0 +1,105 @@
+<odoo>
+    <record id="view_hospital_patient_tree" model="ir.ui.view">
+        <field name="name">hospital.patient.tree</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hospital_patient_form" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <notebook>
+                        <page string="Patient Details">
+                            <group>
+                                <group>
+                                    <field name="name"/>
+                                    <field name="age"/>
+                                    <field name="gender"/>
+                                </group>
+                                <group>
+                                    <field name="phone"/>
+                                    <field name="email"/>
+                                    <field name="status"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="address"/>
+                            </group>
+                        </page>
+                        <page string="Check In / Check Out">
+                            <field name="visit_ids">
+                                <tree>
+                                    <field name="state"/>
+                                    <field name="check_in_datetime"/>
+                                    <field name="check_out_datetime"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hospital_visit_tree" model="ir.ui.view">
+        <field name="name">hospital.visit.tree</field>
+        <field name="model">hospital.visit</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="patient_id"/>
+                <field name="state"/>
+                <field name="check_in_datetime"/>
+                <field name="check_out_datetime"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hospital_visit_form" model="ir.ui.view">
+        <field name="name">hospital.visit.form</field>
+        <field name="model">hospital.visit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="patient_id"/>
+                    <notebook>
+                        <page string="Check In">
+                            <group>
+                                <field name="check_in_datetime"/>
+                                <button name="action_check_in"
+                                        type="object"
+                                        string="Check In"
+                                        class="oe_highlight"
+                                        invisible="state != 'draft'"/>
+                            </group>
+                        </page>
+                        <page string="Check Out">
+                            <group>
+                                <field name="check_out_datetime"/>
+                                <button name="action_check_out"
+                                        type="object"
+                                        string="Check Out"
+                                        class="oe_highlight"
+                                        invisible="state != 'checked_in'"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
