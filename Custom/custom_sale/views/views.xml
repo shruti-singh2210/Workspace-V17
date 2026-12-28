@@ -1,0 +1,178 @@
+<odoo>
+    <!-- 1. Pickup Point Tree View -->
+    <record id="pickup_point_view_tree" model="ir.ui.view">
+        <field name="name">pickup.point.tree</field>
+        <field name="model">pickup.point</field>
+        <field name="arch" type="xml">
+            <tree string="Pickup Points">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="manager_id"/>
+                <field name="order_count"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 2. Pickup Point Form View -->
+    <record id="pickup_point_view_form" model="ir.ui.view">
+        <field name="name">pickup.point.form</field>
+        <field name="model">pickup.point</field>
+        <field name="arch" type="xml">
+            <form string="Pickup Point">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="manager_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Related Orders" name="related_orders">
+                            <field name="order_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="date_order"/>
+                                    <field name="amount_total"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Pickup Point Action & Menu under Sales > Configuration -->
+    <record id="pickup_point_action" model="ir.actions.act_window">
+        <field name="name">Pickup Points</field>
+        <field name="res_model">pickup.point</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_pickup_point"
+              name="Pickup Points"
+              parent="sale.menu_sale_config"
+              action="pickup_point_action"
+              sequence="50"/>
+
+    <!-- 4. Product Template Form Inherit -->
+    <record id="product_template_form_inherit_pickup" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.pickup</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_general']" position="inside">
+                <field name="require_pickup"/>
+                <field name="max_order_qty"/>
+                <field name="shelf_location"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 5. Sale Order Form Inherit -->
+    <record id="sale_order_form_inherit_pickup" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.pickup</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="pickup_point_id"/>
+                <field name="is_priority"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom_qty']" position="before">
+                <field name="shelf_location"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 6. Sale Order Tree Inherit -->
+    <record id="sale_order_tree_inherit_pickup" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.pickup</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="pickup_point_id" optional="show"/>
+                <field name="is_priority" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+
+
+    <record id="account_move_view_inherited_test" model="ir.ui.view">
+        <field name="name">account.move.view.inherited.test</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='delivery_date']" position="after">
+                <field name="test_field"/>
+            </xpath>
+          
+        </field>
+    </record>
+
+    <record id="account_move_view_inherited_testt" model="ir.ui.view">
+        <field name="name">account.move.view.inherited.testt</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='price_unit']" position="after">
+                <field name="test_field"/>
+            </xpath>          
+        </field>
+    </record>
+
+
+
+     <record id="sale_order_tree_inherit_feedback" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.feedback</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_order_template_id']" position="after">
+                <field name="customer_feedback" optional="show"/>
+                <field name="customer_rating" optional="show"/>
+                <field name="is_priority_customer" optional="show"/>
+                 <field name="customer_category" optional="show"/>
+                 <field name="sales_coordinator_id" optional="show" />
+                 <field name="sales_support_ids" optional="show" />
+                 <field name="total_products" optional="show" />
+                <field name="total_quantity" optional="show" />
+            </xpath>
+        </field>
+    </record>
+
+     <record id="sale_order_followup_inherit" model="ir.ui.view">
+        <field name="name">sale.order.followup.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside" >
+                <page string="Follow-Ups" >
+                <field name="followup_ids">
+                        <tree editable="bottom">
+                            <field name="description"/>
+                            <field name="followup_date" />
+                        </tree>
+                </field>                
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+     
+</odoo>
+
+
+
+
+
+

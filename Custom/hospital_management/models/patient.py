@@ -53,8 +53,6 @@ class HospitalVisit(models.Model):
 
     def action_check_in(self):
         for visit in self:
-            if visit.state != 'draft':
-                raise UserError("Only draft visits can be checked in.")
             visit.write({
                 'state': 'checked_in',
                 'check_in_datetime': fields.Datetime.now(),
@@ -62,10 +60,7 @@ class HospitalVisit(models.Model):
 
     def action_check_out(self):
         for visit in self:
-            if visit.state != 'checked_in':
-                raise UserError("Only checked-in visits can be checked out.")
             visit.write({
                 'state': 'checked_out',
                 'check_out_datetime': fields.Datetime.now(),
             })
-
