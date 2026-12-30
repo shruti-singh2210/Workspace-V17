@@ -33,7 +33,6 @@
         <field name="act_window_id" ref="action_contacts"/>
     </record>
 
-
     <menuitem name="Contacts"
         id="menu_contacts"
         sequence="20"

@@ -10,6 +10,7 @@ from odoo.osv import expression
 from odoo.tools import float_is_zero, format_amount, format_date, html_keep_url, is_html_empty
 from odoo.tools.sql import create_index
 
+
 from odoo.addons.payment import utils as payment_utils
 
 INVOICE_STATUS = [
@@ -40,6 +41,7 @@ class SaleOrder(models.Model):
          "A confirmed sales order requires a confirmation date."),
     ]
 
+
     @property
     def _rec_names_search(self):
         if self._context.get('sale_show_partner_name'):
@@ -47,6 +49,7 @@ class SaleOrder(models.Model):
         return ['name']
 
     #=== FIELDS ===#
+
 
     name = fields.Char(
         string="Order Reference",
@@ -955,6 +958,7 @@ class SaleOrder(models.Model):
                 "The following orders are not in a state requiring confirmation: %s",
                 ", ".join(self.mapped('display_name')),
             ))
+
 
         self.order_line._validate_analytic_distribution()
 

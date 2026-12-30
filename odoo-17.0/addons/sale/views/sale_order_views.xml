@@ -27,6 +27,7 @@
             </activity>
         </field>
     </record>
+    
 
     <record id="view_sale_order_calendar" model="ir.ui.view">
         <field name="name">sale.order.calendar</field>

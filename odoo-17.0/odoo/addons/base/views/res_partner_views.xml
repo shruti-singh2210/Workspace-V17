@@ -202,6 +202,7 @@
                         </div>
                     </div>
 
+
                     <group>
                         <group>
                             <span class="o_form_label o_td_label" name="address_name">
@@ -448,6 +449,7 @@
                 </search>
             </field>
         </record>
+
 
         <!-- Partner Kanban View -->
         <record model="ir.ui.view" id="res_partner_kanban_view">

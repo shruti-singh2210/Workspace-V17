@@ -88,6 +88,7 @@
             <field name="sequence">4</field>
         </record>
 
+
         <!-- WITHOUT PANEL -->
         <record id="onboarding_onboarding_step_setup_bill" model="onboarding.onboarding.step">
             <field name="title">Import Vendor Bills</field>

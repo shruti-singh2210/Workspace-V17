@@ -18,3 +18,5 @@ class Users(models.Model):
                 continue
             activity['icon'] = modules.module.get_module_icon('contacts')
         return activities
+
+

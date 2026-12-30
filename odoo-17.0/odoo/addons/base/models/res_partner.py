@@ -653,6 +653,7 @@ class Partner(models.Model):
             for prop in parent_properties:
                 prop.copy({'res_id': f'res.partner,{self.id}'})
 
+
     def _commercial_sync_to_children(self):
         """ Handle sync of commercial fields to descendants """
         commercial_partner = self.commercial_partner_id
