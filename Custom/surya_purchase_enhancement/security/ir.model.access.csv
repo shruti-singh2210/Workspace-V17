@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_surya_weaving_mill_purchase_user,surya.weaving.mill purchase user,model_surya_weaving_mill,purchase.group_purchase_user,1,0,0,0
+access_surya_weaving_mill_purchase_manager,surya.weaving.mill purchase manager,model_surya_weaving_mill,purchase.group_purchase_manager,1,1,1,1
+access_surya_quality_certificate_purchase_user,surya.quality.certificate purchase user,model_surya_quality_certificate,purchase.group_purchase_user,1,1,1,1

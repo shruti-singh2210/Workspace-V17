@@ -1,0 +1,274 @@
+<odoo>
+    <record id="product_template_rug_fields" model="ir.ui.view">
+        <field name="name">product.template.rug.fields</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_general']" position="inside">
+                <field name="is_rug"/>
+                <field name="standard_pieces_per_carton"
+                       invisible="not is_rug"/>
+                <field name="weaving_mill_id"/>
+                <field name="quality_certificate_ids" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_line_rug_fields" model="ir.ui.view">
+        <field name="name">purchase.order.line.rug.fields</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_qty']"
+                   position="before">
+                <field name="is_rug" column_invisible="True"/>
+                <field name="pieces_per_carton"
+                       readonly="is_rug == False"
+                       optional="show"/>
+                <field name="cartons"
+                       readonly="is_rug == False"
+                       optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_qty']"
+                   position="attributes">
+                <attribute name="readonly">is_rug</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_qty']"
+                   position="after">
+                <field name="total_pieces" readonly="1" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='product_qty']"
+                   position="before">
+                <field name="is_rug" invisible="1"/>
+                <field name="pieces_per_carton" invisible="not is_rug"/>
+                <field name="cartons" invisible="not is_rug"/>
+               
+                <field name="mills_name" optional='show'/>
+                <field name="mills_code" optional='show'/>
+        
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='product_qty']"
+                   position="attributes">
+                <attribute name="readonly">is_rug</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='product_qty']"
+                   position="after">
+                <field name="total_pieces" readonly="1"
+                       invisible="not is_rug"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_rug_fields" model="ir.ui.view">
+        <field name="name">purchase.order.rug.fields</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="vendor_country_id" readonly="1"/>
+                <field name="quality_check_status" readonly="1"/>
+                <field name="quality_check_cleared_by" readonly="1"
+                       invisible="quality_check_status != 'cleared'"/>
+                <field name="quality_check_cleared_date" readonly="1"
+                       invisible="quality_check_status != 'cleared'"/>
+            </xpath>
+            <xpath expr="//header/button[@name='button_confirm']" position="before">
+                <button name="action_clear_quality_check"
+                        string="Clear Quality Check"
+                        type="object"
+                        groups="purchase.group_purchase_manager"
+                        invisible="quality_check_status != 'pending' or total_rug_pieces &lt;= 100"/>
+            </xpath>
+            <xpath expr="//group[@class='oe_subtotal_footer']" position="inside">
+                <field name="total_rug_pieces" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="purchase_order_rug_search" model="ir.ui.view">
+        <field name="name">purchase.order.rug.search</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="vendor_country_id"/>
+                <field name="total_rug_pieces"/>
+                <field name="quality_check_status"/>
+            </xpath>
+            <xpath expr="//group[@expand='0']" position="inside">
+                <filter name="groupby_vendor_country"
+                        string="Vendor Country"
+                        context="{'group_by': 'vendor_country_id'}"/>
+                <filter name="groupby_quality_check_status"
+                        string="Quality Check"
+                        context="{'group_by': 'quality_check_status'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_rug_search_confirmed" model="ir.ui.view">
+        <field name="name">purchase.order.rug.search.confirmed</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="vendor_country_id"/>
+                <field name="total_rug_pieces"/>
+                <field name="quality_check_status"/>
+            </xpath>
+            <xpath expr="//group[@expand='0']" position="inside">
+                <filter name="groupby_vendor_country_confirmed"
+                        string="Vendor Country"
+                        context="{'group_by': 'vendor_country_id'}"/>
+                <filter name="groupby_quality_check_status_confirmed"
+                        string="Quality Check"
+                        context="{'group_by': 'quality_check_status'}"/>
+            </xpath>
+        </field>
+    </record>
+
+       
+    <record id="purchase_order_rug_pending_inspection" model="ir.ui.view">
+        <field name="name">purchase.order.rug.pending.inspection</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='starred']" position="after">
+                <filter name="pending_inspection"
+                        string="Pending inspection"
+                        domain="[('quality_check_status', '=', 'pending')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_rug_pending_inspection_confirmed" model="ir.ui.view">
+        <field name="name">purchase.order.rug.pending.inspection.confirmed</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='starred']" position="after">
+                <filter name="pending_inspection_confirmed"
+                        string="Pending inspection"
+                        domain="[('quality_check_status', '=', 'pending')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="surya_weaving_mill_view_list" model="ir.ui.view">
+        <field name="name">surya.weaving.mill.list</field>
+        <field name="model">surya.weaving.mill</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="product_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="surya_weaving_mill_view_form" model="ir.ui.view">
+        <field name="name">surya.weaving.mill.form</field>
+        <field name="model">surya.weaving.mill</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                    <notebook>
+                        <page string="Products">
+                            <field name="product_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="default_code"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="surya_weaving_mill_view_search" model="ir.ui.view">
+        <field name="name">surya.weaving.mill.search</field>
+        <field name="model">surya.weaving.mill</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <group expand="0" string="Group By">
+                    <filter name="groupby_code" string="Code"
+                            context="{'group_by': 'code'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="surya_quality_certificate_view_list" model="ir.ui.view">
+        <field name="name">surya.quality.certificate.list</field>
+        <field name="model">surya.quality.certificate</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="surya_quality_certificate_view_form" model="ir.ui.view">
+        <field name="name">surya.quality.certificate.form</field>
+        <field name="model">surya.quality.certificate</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="surya_quality_certificate_view_search" model="ir.ui.view">
+        <field name="name">surya.quality.certificate.search</field>
+        <field name="model">surya.quality.certificate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="surya_weaving_mill_action" model="ir.actions.act_window">
+        <field name="name">Weaving Mills</field>
+        <field name="res_model">surya.weaving.mill</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="surya_weaving_mill_view_search"/>
+    </record>
+
+    <record id="surya_quality_certificate_action" model="ir.actions.act_window">
+        <field name="name">Quality Certificates</field>
+        <field name="res_model">surya.quality.certificate</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="surya_quality_certificate_view_search"/>
+    </record>
+
+    <menuitem id="surya_purchase_configuration_menu"
+              name="Surya Purchase"
+              parent="purchase.menu_purchase_root"
+              groups="purchase.group_purchase_user"
+              sequence="100"/>
+    <menuitem id="surya_weaving_mill_menu"
+              name="Weaving Mills"
+              parent="surya_purchase_configuration_menu"
+              action="surya_weaving_mill_action"
+              sequence="10"/>
+    <menuitem id="surya_quality_certificate_menu"
+              name="Quality Certificates"
+              parent="surya_purchase_configuration_menu"
+              action="surya_quality_certificate_action"
+              sequence="20"/>
+
+</odoo>
